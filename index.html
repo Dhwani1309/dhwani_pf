@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixMyCity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F5F4EE;color:#10231C;font-family:Inter,sans-serif}
+[hidden]{display:none!important}
+a{color:#0F5C45;text-decoration:none}
+h1,h2,.logo,.num{font-family:'Space Grotesk',sans-serif}
+h1,h2,h3,p{margin:0}
+h2{font-size:36px}
+.wrap{max-width:1160px;margin:0 auto;padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:16px}
+.logo{font-weight:700;font-size:24px;color:#10231C}
+.logo span,.green{color:#0F6B4F}
+nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-weight:500;font-size:15px}
+nav a{color:#10231C}
+.btn{display:inline-block;border:1.5px solid #0F6B4F;background:#0F6B4F;color:#fff;padding:15px 26px;border-radius:14px;font:600 15px Inter,sans-serif;cursor:pointer}
+nav .btn{background:#10231C;border-color:#10231C;color:#fff;border-radius:999px;padding:12px 22px}
+a.btn{color:#fff}
+a.btn.outline{background:none;border-color:#10231C;color:#10231C}
+.hero{gap:48px;padding-bottom:64px}
+.hero>*{flex:1 1 440px;min-width:0}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-1.5px}
+.lead{font-size:18px;line-height:1.6;color:#47574F;max-width:460px}
+.tag{align-self:flex-start;background:#DDEBE2;color:#0F5C45;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.map{position:relative;height:460px;background:#DCE8DF;border-radius:32px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.sample{position:absolute;left:24px;bottom:24px;width:270px;max-width:80%;background:#fff;border-radius:20px;padding:20px;box-shadow:0 16px 40px #10231c24;gap:10px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bar i{height:6px;border-radius:9px;background:#E3E6E0}
+.bar i:nth-child(1){background:#0F6B4F}.bar i:nth-child(2){background:#FFB020}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border:0;border-radius:24px;padding:28px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:14px}
+.card b{font-size:20px}.card span{color:#47574F}
+.card i{width:52px;height:52px;border-radius:16px}
+.dark{background:#10231C;color:#fff;border-radius:32px;padding:48px 32px;gap:32px}
+.steps{display:flex;flex-wrap:wrap;gap:32px}
+.steps>div{flex:1 1 240px;gap:10px}
+.steps p{color:#C5D3CC;line-height:1.5}
+.num{color:#FFB020;font-size:32px;font-weight:700}
+input,textarea{width:100%;border:1px solid #7A887F;border-radius:14px;padding:14px 16px;font:400 15px Inter,sans-serif;background:#fff;color:#10231C}
+label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}
+#report{max-width:480px}
+.photo{border:2px dashed #0F6B4F;border-radius:22px;background:#E6F0E9;color:#0F5C45;min-height:150px;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.photo input{position:absolute;opacity:0;width:1px}
+.photo:focus-within{outline:3px solid #0F6B4F}
+.photo img{width:100%;max-height:240px;object-fit:cover}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px}
+.chips span{display:block;padding:12px 18px;border-radius:999px;border:1px solid #7A887F;background:#fff;font-weight:500}
+.chips input:checked+span{background:#10231C;color:#fff;border-color:#10231C}
+.chips input:focus-visible+span{outline:3px solid #0F6B4F}
+.box{background:#fff;border-radius:18px;padding:16px}
+</style>
+</head>
+<body>
+<header class="wrap row between">
+  <a class="logo" href="#home">FixMy<span>City</span></a>
+  <nav><a href="#how">How it works</a><a href="#issues">Issues</a><a href="#track">Track</a><a class="btn" href="#report">Report issue</a></nav>
+</header>
+
+<main id="home">
+  <section class="wrap row hero">
+    <div class="col" style="gap:24px">
+      <div class="tag">Your city, your voice</div>
+      <h1>See a problem?<br>Snap it. <span class="green">Fix it.</span></h1>
+      <p class="lead">Report potholes, garbage, broken streetlights and water leaks in a minute, then follow every step until it is solved.</p>
+      <div class="row"><a class="btn" href="#report">Report an issue</a><a class="btn outline" href="#track">Track complaint</a></div>
+    </div>
+    <div class="map">
+      <svg aria-hidden="true" viewBox="0 0 540 460" preserveAspectRatio="xMidYMid slice">
+        <path d="M-20 120L560 80M-20 300L560 340M140 -20L190 480M390 -20L350 480" stroke="#fff" stroke-width="22" fill="none"/>
+        <path d="M-20 420C140 360 240 440 560 210" stroke="#A9CFE0" stroke-width="30" fill="none"/>
+        <rect x="215" y="135" width="115" height="140" rx="16" fill="#C3D9C8"/>
+        <g stroke="#fff" stroke-width="6"><circle cx="172" cy="112" r="17" fill="#E4572E"/><circle cx="376" cy="190" r="17" fill="#FFB020"/><circle cx="180" cy="315" r="17" fill="#0F6B4F"/></g>
+      </svg>
+      <div class="col sample">
+        <small style="color:#8A5300;font-weight:600">IN PROGRESS · SAMPLE</small>
+        <b>Pothole near main road</b>
+        <div class="bar"><i></i><i></i><i></i></div>
+        <small>Reported → Assigned → Fixed</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="issues" class="wrap col">
+    <h2>What needs fixing?</h2>
+    <div class="cards">
+      <button class="card" data-cat="Roads"><i style="background:#FCE4DC"></i><b>Roads</b><span>Potholes, broken footpaths</span></button>
+      <button class="card" data-cat="Garbage"><i style="background:#DDEBE2"></i><b>Garbage</b><span>Overflowing bins, dumping</span></button>
+      <button class="card" data-cat="Streetlights"><i style="background:#FFEFC9"></i><b>Streetlights</b><span>Dark streets, damaged poles</span></button>
+      <button class="card" data-cat="Water"><i style="background:#DAEBF3"></i><b>Water</b><span>Leaks, blocked drains</span></button>
+    </div>
+  </section>
+
+  <section id="how" class="wrap">
+    <div class="col dark">
+      <h2>Three simple steps</h2>
+      <div class="steps">
+        <div class="col"><div class="num">1</div><h3>Snap a photo</h3><p>Take a picture of the problem.</p></div>
+        <div class="col"><div class="num">2</div><h3>Pin the location</h3><p>Share where it is.</p></div>
+        <div class="col"><div class="num">3</div><h3>Track progress</h3><p>See status updates until it is fixed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="track" class="wrap col" style="padding-bottom:64px">
+    <h2>Already reported? Check status.</h2>
+    <form id="trackForm" class="row">
+      <input id="trackId" aria-label="Complaint ID" placeholder="Enter your ID" required style="max-width:280px">
+      <button class="btn">Track</button>
+    </form>
+    <div id="result" class="box" role="status" hidden></div>
+  </section>
+</main>
+
+<section id="report" class="wrap col" hidden>
+  <a href="#home">← Back</a>
+  <h1>Report an issue</h1>
+  <form id="reportForm" class="col">
+    <label class="col photo"><span id="photoText">+ Add photo</span><img id="preview" alt="Selected photo" hidden><input id="photo" type="file" accept="image/*"></label>
+    <b>Category</b>
+    <div class="row chips" style="gap:8px">
+      <label><input type="radio" name="cat" value="Roads" checked><span>Roads</span></label>
+      <label><input type="radio" name="cat" value="Garbage"><span>Garbage</span></label>
+      <label><input type="radio" name="cat" value="Streetlights"><span>Light</span></label>
+      <label><input type="radio" name="cat" value="Water"><span>Water</span></label>
+    </div>
+    <label>Location<input id="place" placeholder="Area or landmark" required></label>
+    <button type="button" id="locate" class="btn" style="background:#fff;color:#0F5C45">Use my current location</button>
+    <label>Description<textarea id="desc" rows="4" placeholder="What is the problem?" required></textarea></label>
+    <button class="btn">Submit report</button>
+  </form>
+  <div id="done" class="box" role="status" hidden></div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const load = () => { try { return JSON.parse(localStorage.getItem('fmc')) || {}; } catch { return {}; } };
+
+function route() {
+  const report = location.hash === '#report';
+  $('report').hidden = !report;
+  $('home').hidden = report;
+  if (report) { $('done').hidden = true; scrollTo(0, 0); }
+  else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+addEventListener('hashchange', route);
+route();
+
+document.querySelectorAll('[data-cat]').forEach(card => card.onclick = () => {
+  document.querySelector(`input[value="${card.dataset.cat}"]`).checked = true;
+  location.hash = 'report';
+});
+
+function resetPhoto() {
+  $('preview').hidden = true;
+  $('photoText').hidden = false;
+}
+$('photo').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return resetPhoto();
+  $('preview').src = URL.createObjectURL(file);
+  $('preview').hidden = false;
+  $('photoText').hidden = true;
+};
+
+$('locate').onclick = () => {
+  if (!navigator.geolocation) return alert('Location is not supported. Please type it.');
+  navigator.geolocation.getCurrentPosition(
+    p => $('place').value = p.coords.latitude.toFixed(5) + ', ' + p.coords.longitude.toFixed(5),
+    () => alert('Could not get location. Please type it.'));
+};
+
+$('reportForm').onsubmit = e => {
+  e.preventDefault();
+  const id = 'FMC-' + Date.now().toString(36).toUpperCase();
+  const all = load();
+  all[id] = { cat: new FormData(e.target).get('cat'), place: $('place').value, desc: $('desc').value, status: 'Reported' };
+  try {
+    localStorage.setItem('fmc', JSON.stringify(all));
+  } catch {
+    return alert('Could not save the report in this browser.');
+  }
+  e.target.reset();
+  resetPhoto();
+  $('done').textContent = 'Report saved. Your complaint ID is ' + id;
+  $('done').hidden = false;
+};
+
+$('trackForm').onsubmit = e => {
+  e.preventDefault();
+  const id = $('trackId').value.trim().toUpperCase();
+  const r = load()[id];
+  $('result').textContent = r ? `${id}: ${r.cat} at ${r.place}. Status: ${r.status}` : 'No complaint found with this ID.';
+  $('result').hidden = false;
+};
+</script>
+</body>
+</html>
